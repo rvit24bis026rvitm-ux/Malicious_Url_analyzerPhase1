@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CyberSec AI | Intelligent Security Assistant</title>
+
+    <link rel="stylesheet" href="/static/style.css?v=2">
+</head>
+<body>
+
+    <!-- AUTH / WELCOME OVERLAY -->
+    <div id="authOverlay" class="auth-overlay">
+        <div class="auth-card">
+            <div class="brand-icon pulse">⌘</div>
+            <h2>CYBERSEC AI</h2>
+            <p class="eyebrow">INTELLIGENCE PLATFORM</p>
+
+            <div class="auth-tabs">
+                <button id="tabLoginBtn" class="auth-tab active"
+                    onclick="switchAuthTab('login')">LOGIN</button>
+
+                <button id="tabRegisterBtn" class="auth-tab"
+                    onclick="switchAuthTab('register')">REGISTER</button>
+            </div>
+
+            <div id="authError" class="auth-error"></div>
+
+            <input type="text" id="authUsername"
+                placeholder="Username" autocomplete="off">
+
+            <input type="password" id="authPassword"
+                placeholder="Password (Min 8 chars, 1 special)">
+
+            <button id="authSubmitBtn" class="auth-submit"
+                onclick="handleAuth()">LOGIN TO WORKSPACE →</button>
+        </div>
+    </div>
+
+    <!-- MAIN APP CONTAINER -->
+    <div class="app hidden" id="mainApp">
+
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">⌘</div>
+                <div>
+                    <h2>CYBERSEC AI</h2>
+                    <span>INTELLIGENCE SYSTEM</span>
+                </div>
+            </div>
+
+            <button class="new-chat" onclick="startNewChat()">
+                + New Conversation
+            </button>
+
+            <div class="side-heading">WORKSPACE</div>
+
+            <button class="nav-item active" onclick="showSection('chat')">
+                ◈ &nbsp; AI Assistant
+            </button>
+
+            <button class="nav-item" onclick="showSection('scanner')">
+                ⌕ &nbsp; URL Threat Scanner
+            </button>
+
+            <div class="side-heading">RECENT CONVERSATIONS</div>
+
+            <div id="historyList" class="history-list">
+                <p class="empty-history">
+                    Your conversations will appear here.
+                </p>
+            </div>
+
+            <div class="side-heading">RECENT SCANS</div>
+
+            <div id="scanHistoryList" class="history-list">
+                <p class="empty-history">
+                    Recent scans will appear here.
+                </p>
+            </div>
+
+            <div class="sidebar-bottom">
+                <div class="status-dot"></div>
+                <span id="currentUserLabel">CYBERSEC AI</span>
+
+                <button class="logout-btn" onclick="logout()" title="Logout">
+                    ⏏ LOGOUT
+                </button>
+            </div>
+
+        </aside>
+
+        <main class="main">
+
+            <header class="topbar">
+                <div>
+                    <span class="top-label">SECURITY INTELLIGENCE /</span>
+                    <span id="pageName"> AI ASSISTANT</span>
+                </div>
+
+                <div class="online">
+                    <span></span> SYSTEM ONLINE
+                </div>
+            </header>
+
+            <!-- CHAT SECTION -->
+            <section id="chatSection" class="chat-section">
+
+                <div class="welcome" id="welcome">
+
+                    <div class="welcome-symbol">⌘</div>
+
+                    <div class="eyebrow">
+                        NEXT GENERATION SECURITY INTELLIGENCE
+                    </div>
+
+                    <h1>
+                        Think Security.<br>
+                        <span>Think Smarter.</span>
+                    </h1>
+
+                    <p>
+                        Your intelligent AI assistant for cybersecurity,
+                        programming, technology and beyond.
+                    </p>
+
+                    <div class="suggestions">
+
+                        <button onclick="useSuggestion('Explain ethical hacking to a beginner')">
+                            <b>01</b> Learn ethical hacking
+                        </button>
+
+                        <button onclick="useSuggestion('Explain SQL injection with an example')">
+                            <b>02</b> Understand SQL injection
+                        </button>
+
+                        <button onclick="useSuggestion('What is network reconnaissance?')">
+                            <b>03</b> Explore reconnaissance
+                        </button>
+
+                        <button onclick="useSuggestion('Explain Python programming basics')">
+                            <b>04</b> Learn Python
+                        </button>
+
+                    </div>
+                </div>
+
+                <div id="messages" class="messages"></div>
+
+                <div class="chat-input-area">
+
+                    <div class="input-box">
+
+                        <textarea id="messageInput" rows="1"
+                            placeholder="Ask anything... cybersecurity, coding, technology and more."
+                            onkeydown="handleKey(event)"></textarea>
+
+                        <button id="sendButton" onclick="sendMessage()">
+                            ➤
+                        </button>
+
+                    </div>
+
+                    <p>POWERED BY GROQ AI · USE RESPONSIBLY</p>
+
+                </div>
+            </section>
+
+            <!-- URL SCANNER SECTION -->
+            <section id="scannerSection" class="scanner-section hidden">
+
+                <div class="scanner-content">
+
+                    <div class="eyebrow">
+                        THREAT INTELLIGENCE MODULE
+                    </div>
+
+                    <h1>
+                        URL Threat <span>Scanner</span>
+                    </h1>
+
+                    <p>
+                        Inspect URLs using DNS, server, TLS/SSL,
+                        VirusTotal and local security checks.
+                    </p>
+
+                    <div class="scanner-box">
+
+                        <label>ENTER URL TO ANALYZE</label>
+
+                        <input
+                            id="urlInput"
+                            type="text"
+                            placeholder="https://example.com"
+                            onkeydown="handleScanKey(event)"
+                        >
+
+                        <button onclick="scanURL()">
+                            ANALYZE URL →
+                        </button>
+
+                    </div>
+
+                    <div id="scanResult" class="scan-result"></div>
+
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- LOAD UPDATED JAVASCRIPT -->
+    <script src="/static/script.js?v=2" defer></script>
+
+</body>
+</html>
